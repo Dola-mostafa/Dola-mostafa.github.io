@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كنز الحارة | Dola</title>
+<style>
+body{margin:0;font-family:Arial;background:#111;color:#fff;text-align:center;padding:20px}
+.box{background:#1e1e1e;border:2px solid #ffcc00;border-radius:20px;padding:20px;max-width:450px;margin:auto}
+h1{color:#ffcc00;font-size:34px;margin-bottom:5px}
+.welcome{font-size:26px;color:#fff;line-height:1.5}
+.dola{color:#ffcc00;font-size:38px;font-weight:bold}
+button{background:#ffcc00;border:none;padding:15px 25px;font-size:20px;font-weight:bold;border-radius:12px;width:100%;margin-top:15px;cursor:pointer}
+input{width:90%;padding:12px;border-radius:10px;border:none;font-size:18px;text-align:center}
+#msg{margin-top:15px;font-size:18px;min-height:30px}
+.small{color:#aaa;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+
+<!-- شاشة الترحيب -->
+<div id="welcomeScreen">
+<h1>🗺️ كنز الحارة</h1>
+<p class="welcome">أهلا بيكم يا أبطال الحارة!</p>
+<p class="dola">Dola يرحب بكم ❤️</p>
+<p style="font-size:18px;line-height:1.7">جاهز للمغامرة؟<br>في 5 أماكن مستخبية في الحارة، حل الألغاز ووصل للكنز قبل صحابك!</p>
+<input id="playerName" placeholder="اكتب اسمك يا بطل">
+<button onclick="startGame()">ابدأ اللعب ▶️</button>
+<p class="small">لعبة دولا مصطفى</p>
+</div>
+
+<!-- شاشة اللعبة -->
+<div id="gameScreen" style="display:none">
+<h1>🗺️ كنز الحارة</h1>
+<p id="hello" style="font-size:20px;color:#ffcc00"></p>
+<h2 id="title">المرحلة 1 / 5</h2>
+<p id="quiz" style="font-size:22px;line-height:1.6">أنا مكان بتشتري منه شيبسي وبيبسي، وعم حسن واقف فيه طول اليوم.. أنا فين؟</p>
+<input id="answer" placeholder="اكتب إجابتك هنا">
+<button onclick="check()">افتح الباب اللي بعده 👉</button>
+<p id="msg"></p>
+<p class="small" id="progress">نقطتك: 0</p>
+</div>
+
+</div>
+
+<script>
+let stage = 1;
+let score = 0;
+let data = [
+  {q:"أنا مكان بتشتري منه شيبسي وبيبسي، وعم حسن واقف فيه طول اليوم.. أنا فين؟", a:"الكشك"},
+  {q:"مكان بتشرب فيه شاي وقهوة وبتقعد تلعب دومينو مع صحابك.. فين؟", a:"القهوة"},
+  {q:"مكان بتروح تصلي فيه، وبتسمع فيه الأذان.. فين؟", a:"الجامع"},
+  {q:"مكان بتروح تتعلم فيه، وبتزهق من الحصص فيه.. فين؟", a:"المدرسة"},
+  {q:"أنا آخر مكان، اللي بيوصلك لأي حتة في الحارة، 3 عجلات وبيعمل صوت عالي.. أنا إيه؟", a:"التوكتوك"}
+];
+function startGame(){
+  let name = document.getElementById("playerName").value.trim();
+  if(name === "") name = "يا بطل";
+  document.getElementById("welcomeScreen").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+  document.getElementById("hello").innerHTML = "أهلا بيك يا " + name + " .. Dola بيقولك شد حيلك 🔥";
+}
+function check(){
+  let v = document.getElementById("answer").value.trim();
+  if(v === data[stage-1].a){
+    score += 100;
+    document.getElementById("msg").innerHTML = "✅ صح يا وحش! عديت";
+    setTimeout(next, 800);
+  } else {
+    document.getElementById("msg").innerHTML = "❌ غلط، حاول تاني يا صاحبي";
+  }
+}
+function next(){
+  stage++;
+  document.getElementById("answer").value = "";
+  document.getElementById("msg").innerHTML = "";
+  document.getElementById("progress").innerHTML = "نقطتك: " + score;
+  if(stage > 5){
+    document.getElementById("title").innerHTML = "🎉 كسبت الكنز!";
+    document.getElementById("quiz").innerHTML = "روح للتوكتوك بتاع عم سيد، هتلاقي الكنز مستنيك هناك! صور نفسك وابعتهالنا";
+    document.querySelectorAll("#gameScreen button")[0].style.display = "none";
+    document.getElementById("answer").style.display = "none";
+    return;
+  }
+  document.getElementById("title").innerHTML = "المرحلة " + stage + " / 5";
+  document.getElementById("quiz").innerHTML = data[stage-1].q;
+}
+</script>
+</body>
+</html>
